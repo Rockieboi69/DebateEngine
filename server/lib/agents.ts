@@ -111,9 +111,17 @@ export async function generateAgentResponse(
     });
 
     return response.choices[0].message.content || "No response generated.";
-  } catch (error) {
+  } catch (error: any) {
     console.error(`Error generating response for ${agentType}:`, error);
-    throw new Error(`Failed to generate ${config.name} response`);
+    
+    // Provide more specific error messages
+    if (error?.status === 429) {
+      throw new Error(`OpenAI rate limit exceeded. Please check your API quota and billing.`);
+    } else if (error?.status === 401) {
+      throw new Error(`Invalid OpenAI API key. Please check your credentials.`);
+    } else {
+      throw new Error(`Failed to generate ${config.name} response: ${error?.message || 'Unknown error'}`);
+    }
   }
 }
 
