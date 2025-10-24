@@ -21,6 +21,29 @@ export default {
           foreground: "hsl(var(--card-foreground) / <alpha-value>)",
           border: "hsl(var(--card-border) / <alpha-value>)",
         },
+        // Agent-specific colors
+        agent: {
+          engineer: {
+            DEFAULT: "hsl(221 83% 53% / <alpha-value>)",
+            light: "hsl(221 83% 97% / <alpha-value>)",
+            dark: "hsl(221 83% 20% / <alpha-value>)",
+          },
+          visionary: {
+            DEFAULT: "hsl(271 81% 56% / <alpha-value>)",
+            light: "hsl(271 81% 97% / <alpha-value>)",
+            dark: "hsl(271 81% 25% / <alpha-value>)",
+          },
+          economist: {
+            DEFAULT: "hsl(142 76% 36% / <alpha-value>)",
+            light: "hsl(142 76% 97% / <alpha-value>)",
+            dark: "hsl(142 76% 20% / <alpha-value>)",
+          },
+          ethical_guardian: {
+            DEFAULT: "hsl(38 92% 50% / <alpha-value>)",
+            light: "hsl(38 92% 95% / <alpha-value>)",
+            dark: "hsl(38 92% 25% / <alpha-value>)",
+          },
+        },
         popover: {
           DEFAULT: "hsl(var(--popover) / <alpha-value>)",
           foreground: "hsl(var(--popover-foreground) / <alpha-value>)",
